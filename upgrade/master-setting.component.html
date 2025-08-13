@@ -1,0 +1,136 @@
+<div class="settings h-100">
+  <div class="container-fluid h-100">
+    <div class="row h-100">
+
+      <!-- Master Groups Panel -->
+      <div class="col-lg-3 h-100">
+        <div class="card overflow-x-auto h-100">
+          <div class="card-body">
+            <div class="user-list">
+              @for (group of masterGroups; track group.id) {
+                <div 
+                  [ngClass]="{'item-active': selectedMasterGroup === group}" 
+                  class="list-item fw-medium"
+                  (click)="selectMasterGroup(group)">
+                  <p class="user-name">{{ group?.display_label }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Items Panel -->
+      <div class="col-lg-9">
+        <div class="card overflow-x-auto h-100">
+          <div class="card-body h-100">
+            <div class="row h-100">
+
+              <!-- Add/Edit Form -->
+              <div class="col-lg-6 border-end h-100">
+                <form [formGroup]="masterItemForm" (ngSubmit)="onSubmit($event)" class="form-content">
+                  <div class="row">
+
+                    <!-- Name -->
+                    <div class="form-group col-md-12 mb-2">
+                      <label class="text-muted form-label" for="inputName">Name</label>
+                      <input type="text" 
+                             class="form-control form-input" 
+                             id="inputName"
+                             formControlName="display_label"
+                             placeholder="Enter name">
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group col-md-12 mb-2">
+                      <label class="text-muted form-label" for="description">Description</label>
+                      <textarea class="form-control form-textarea"
+                                formControlName="description"
+                                id="description" rows="5" placeholder="Enter description"></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-12 justify-content-end d-flex">
+                      @if(selectedMasterItem) {
+                        <button type="submit" class="btn btn-primary me-2">Save</button>
+                        <button type="button" class="btn btn-secondary" (click)="resetItemForm()">Reset</button>
+                      } @else {
+                        <button type="submit" class="btn btn-primary">Add</button>
+                      }
+                    </div>
+
+                  </div>
+                </form>
+              </div>
+
+              <!-- Master Items List -->
+              <div class="col-lg-6">
+
+                <!-- Search -->
+                <form>
+                  <div class="form-group mb-2">
+                    <label class="text-muted form-label" for="search">Item Name</label>
+                    <input type="search"
+                           class="form-control form-input"
+                           id="search"
+                           placeholder="Search"
+                           [(ngModel)]="itemSearchTerm"
+                           [ngModelOptions]="{ standalone: true }"
+                           (ngModelChange)="filterItems()">
+                  </div>
+                </form>
+
+                <!-- List -->
+                <div class="list mt-4 mb-2 list-content-box">
+                  <div class="user-list">
+                    @if(filteredMasterItems.length) {
+                      @for (item of filteredMasterItems; track item.id) {
+                        <div class="list-item d-flex justify-content-between align-items-center fw-medium">
+                          
+                          <!-- Name -->
+                          <p class="user-name">{{ item?.display_label }}</p>
+
+                          <!-- Actions -->
+                          <span class="grid-with-three-items">
+                            <!-- Edit -->
+                            <a (click)="handleMasterItemAction(item, 'edit')" title="Edit">
+                              <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <!-- Toggle Status -->
+                            <a (click)="handleMasterItemAction(item, 'status')" 
+                               title="Change Status" 
+                               class="me-2 ms-1 cursor-pointer">
+                              <i class="toggle-icon"
+                                 [ngClass]="{
+                                   'bi bi-toggle-off': item.isSelected,
+                                   'bi bi-toggle-on': !item.isSelected
+                                 }"></i>
+                            </a>
+
+                            <!-- Delete -->
+                            <a (click)="handleMasterItemAction(item, 'remove')" title="Delete">
+                              <i class="bi bi-x-circle text-danger"></i>
+                            </a>
+                          </span>
+
+                        </div>
+                      }
+                    } @else {
+                      <p class="text-center">
+                        No data found in <b>{{ selectedMasterGroup?.display_label || 'Record' }}</b>
+                      </p>
+                    }
+                  </div>
+                </div>
+
+              </div> <!-- /col-lg-6 -->
+
+            </div>
+          </div>
+        </div>
+      </div> <!-- /col-lg-9 -->
+
+    </div>
+  </div>
+</div>

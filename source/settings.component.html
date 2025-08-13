@@ -1,0 +1,87 @@
+<div class="settings h-100">
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <div class="col-lg-3 h-100">
+                <div class="card overflow-x-auto h-100">
+                    <div class="card-body">
+                        <div class="user-list">
+                            @for (master of masterGroupList; track master.id) {
+                            <div [ngClass]="{'item-active' : selectedMasterItem == master}" class="list-item   fw-medium" (click)="selectMasterItem(master)">
+                                <p class="user-name">{{master?.display_label}} </p>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="card overflow-x-auto h-100">
+                    <div class="card-body h-100">
+                        <div class="row h-100">
+                            <div class="col-lg-6 border-end h-100">
+                                <form [formGroup]="masterItemForm" (submit)="onSubmit($event)" class="form-content">
+                                    <div class="row">
+                                        <div class="form-group col-md-12 mb-2">
+                                            <label class="text-muted form-label" for="inputName">Name</label>
+                                            <input type="text" class="form-control form-input" id="inputName"
+                                            formControlName="display_label"
+                                                placeholder="Enter name">
+                                        </div>
+                                        <div class="form-group col-md-12 mb-2">
+                                            <label class="text-muted form-label" for="description">Description</label>
+                                            <textarea name="description" class="form-control form-textarea"
+                                            formControlName="description"
+                                                id="description" rows="5" placeholder="Enter description"></textarea>
+                                        </div>
+                                        <div class="col-md-12 justify-content-end d-flex">
+                                            
+                                            @if(selectedMasterChildItem){
+                                                <button type="submit"  class="btn btn-primary">Save</button>
+                                                <button type="button"  class="btn btn-default" (click)="resetChildForm()">Reset</button>
+                                            }@else {
+                                                    <button type="submit" class="btn btn-primary">New</button>
+                                            }
+                                            
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-lg-6">
+                                <form>
+                                    <div class="form-group mb-2">
+                                        <label class="text-muted form-label" for="search">Team Name</label>
+                                        <input type="search" class="form-control form-input" name="search" id="search"
+                                            placeholder="Search" [(ngModel)]="searchTerm"
+                                            [ngModelOptions]="{ standalone: true }" (ngModelChange)="filterList()">
+                                    </div>
+                                </form>
+                                <div class="list mt-4 mb-2 list-content-box">
+                                    <div class="user-list">
+                                        @if(filterTypeTeamList.length){
+                                        @for (child of filterTypeTeamList; track child.id) {
+                                        <div class="list-item d-flex justify-content-between align-items-center fw-medium">
+                                            <p class="user-name">{{child?.display_label}}</p>
+                                            <span class="grid-with-three-items">
+                                                <a (click)="selectMasterChildItem(child, 'edit')"><i class="bi bi-pencil-square"></i></a> 
+                                                <a (click)="selectMasterChildItem(child, 'status')" title="Change Status"
+                                                    class="me-2 ms-1 cursor-pointer">
+                                                    <i class="toggle-icon"
+                                                        [ngClass]="{'bi bi-toggle-off': child.isSelected, 'bi bi-toggle-on': !child.isSelected}"></i>
+                                                </a>
+                                                <a (click)="selectMasterChildItem(child,'remove')"> <i class="bi bi-x-circle text-danger"></i></a>
+                                            </span>
+                                        </div>
+                                        }
+                                    }@else {
+                                        <p class="text-center">No data Found in <b>{{selectedMasterItem?.display_label || 'Record'}}</b></p>
+                                    }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
